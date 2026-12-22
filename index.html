@@ -11,7 +11,7 @@ if('standalone' in navigator)document.querySelector('link[rel=manifest]').remove
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const sor=t=>{$('m').textContent=t;$('f').hidden=false;$('k').focus()};
 async function ac(k){$('f').hidden=true;$('m').textContent='Açılıyor';let v;
- try{const r=await fetch('veri.bin');if(!r.ok)throw 0;v=await r.arrayBuffer()}catch{$('m').textContent='İnternet bağlantısı yok. Bağlanınca yeniden aç.';return}
+ try{const r=await fetch('veri.bin?s=e64eee0ae1',{cache:'no-cache'});if(!r.ok)throw 0;v=await r.arrayBuffer()}catch{$('m').textContent='İnternet bağlantısı yok. Bağlanınca yeniden aç.';return}
  let p;try{const h=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:v.slice(0,16),iterations:300000},h,{name:'AES-GCM',length:256},false,['decrypt']);p=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(16,28)},a,v.slice(28))}catch{sor('Anahtar uymadı.');return}
  yaz(k);const n=new DataView(p).getUint32(0,true),D=JSON.parse(new TextDecoder().decode(p.slice(4,4+n))),al=f=>p.slice(4+n+D[f][0],4+n+D[f][0]+D[f][1]),tur={js:'text/javascript',jpg:'image/jpeg',webp:'image/webp'};
  let h=new TextDecoder().decode(al('index.html'));const U={};for(const f in D)if(f!=='index.html')U[f]=URL.createObjectURL(new Blob([al(f)],{type:tur[f.split('.').pop()]}));
