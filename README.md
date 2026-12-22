@@ -1,0 +1,1 @@
+Özel kullanım. İçerik şifrelidir.
